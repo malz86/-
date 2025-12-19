@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索 · 我的家乡</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="container flex-row">
+            <div class="logo">HOMETOWN.</div>
+            <nav>
+                <ul class="flex-row">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#story">故事</a></li>
+                    <li><a href="#gallery">影像</a></li>
+                    <li><a href="#contact">留言</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div> <div class="hero-content hidden">
+            <span class="tag">THE JOURNEY</span>
+            <h1>发现·【家乡名字】</h1>
+            <p>一座来了就不想离开的城市</p>
+            <a href="#story" class="btn-main">开始探索</a>
+        </div>
+    </section>
+
+    <section id="story" class="section-padding">
+        <div class="container">
+            <div class="section-header hidden">
+                <h2>城市 · 故事</h2>
+                <p>每一块砖瓦，都在诉说着历史</p>
+            </div>
+
+            <div class="story-row hidden">
+                <div class="story-img">
+                    <img src="images/1.jpg" alt="故事图1">
+                </div>
+                <div class="story-text">
+                    <h3>千年文化的传承</h3>
+                    <p>【这里写文案：例如，我的家乡拥有悠久的历史，古老的街道旁坐落着...】</p>
+                </div>
+            </div>
+
+            <div class="story-row reverse hidden">
+                <div class="story-img">
+                    <img src="images/2.jpg" alt="故事图2">
+                </div>
+                <div class="story-text">
+                    <h3>现代文明的交融</h3>
+                    <p>【这里写文案：例如，当夜幕降临，城市的霓虹灯亮起，展现出另一番景象...】</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="bg-dark section-padding">
+        <div class="container">
+            <div class="section-header text-white hidden">
+                <h2>光影 · 瞬间</h2>
+                <p>定格美好的时光</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="card hidden delay-1">
+                    <img src="images/3.jpg" alt="风景">
+                    <div class="card-info">
+                        <h4>风景名胜 A</h4>
+                    </div>
+                </div>
+                <div class="card hidden delay-2">
+                    <img src="images/4.jpg" alt="美食">
+                    <div class="card-info">
+                        <h4>特色美食 B</h4>
+                    </div>
+                </div>
+                <div class="card hidden delay-3">
+                    <img src="images/1.jpg" alt="人文">
+                    <div class="card-info">
+                        <h4>人文风情 C</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container contact-box hidden">
+            <h2>期待您的来信</h2>
+            <p>如果你也喜欢这里，欢迎联系我</p>
+            <div class="form-placeholder">
+                <input type="text" placeholder="您的姓名">
+                <input type="email" placeholder="您的邮箱">
+                <button class="btn-main">发送留言</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>2025 Web Design Project | Designed by 【你的姓名】</p>
+    </footer>
+
+    <script>
+        // 1. 导航栏滚动变色
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. 元素滚动浮现 (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
